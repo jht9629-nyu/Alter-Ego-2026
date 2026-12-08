@@ -70,7 +70,21 @@ gh auth login
 
 git init
 git add .
-git commit -m "Initial commit"
+git commit -m "init"
 gh repo create jht9629-nyu/Alter-Ego-2026 --public --source=. --remote=origin --push
 
 /Users/jht2/Documents/projects/repos/Alter-Ego-2026
+
+0.4
+
+create a plain html/js web app 
+similar to https://github.com/Woke-Mind/woke-words
+screen is optimized for 1080 x 1920
+using 
+video 1: https://j4u2.com/dice/2026/alter-ego/Alter_Egos_370_Jay_1080p_16-9v13.mp4
+video 2: https://j4u2.com/dice/2026/alter-ego/ALterEgoPromoV3ending2.mp4
+and images in folder images
+divid screen into 3 equal horizonatal regions
+region 1: plays video 1 in a loop
+region 2: plays video 2 in a loop
+region 3: images from folder scrolling up vertically

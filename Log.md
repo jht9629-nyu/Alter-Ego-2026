@@ -86,14 +86,65 @@ I created a new private repo: https://github.com/jht9629-nyu/Claude-Log-Template
 You didn't give a name, so I picked `Claude-Log-Template-private`. It's empty, and this folder still pushes to the existing public `Claude-Log-Template` repo. If you want a different name, you can rename it with `gh repo rename <new-name> -R jht9629-nyu/Claude-Log-Template-private`.
 
 The command I ran:
+
 ```
 gh repo create jht9629-nyu/Claude-Log-Template-private --private --description "Private Claude log"
 ```
 
 To push this folder's commits into the new repo as well:
+
 ```
 git remote add private https://github.com/jht9629-nyu/Claude-Log-Template-private.git
 git push -u private main
 ```
 
-*Time: 31s · Cost: $0.1934 (input 12, output 1.4k, cache write 15.7k, cache read 197.7k) · session $0.1934*
+_Time: 31s · Cost: $0.1934 (input 12, output 1.4k, cache write 15.7k, cache read 197.7k) · session $0.1934_
+
+# --
+
+# Alter-Ego-2026
+
+---
+
+## User (12/7/2026, 8:11:02 PM)
+
+```
+create a plain html/js web app 
+similar to https://github.com/Woke-Mind/woke-words
+screen is optimized for 1080 x 1920
+using 
+video 1: https://j4u2.com/dice/2026/alter-ego/Alter_Egos_370_Jay_1080p_16-9v13.mp4
+video 2: https://j4u2.com/dice/2026/alter-ego/ALterEgoPromoV3ending2.mp4
+and images in folder images
+divid screen into 3 equal horizonatal regions
+region 1: plays video 1 in a loop
+region 2: plays video 2 in a loop
+region 3: images from folder scrolling up vertically
+```
+
+## Assistant
+
+I built the app as plain HTML and JS with no build step. The script passes a syntax check, but I haven't opened it in a browser, so I haven't seen the videos play or the images scroll. I also didn't look at the woke-words repo, so I based the layout on your description alone.
+
+**Files**
+- [index.html](index.html): a 1080 × 1920 stage split into three rows of 640px each.
+  - **Region 1:** plays video 1 in a loop.
+  - **Region 2:** plays video 2 in a loop.
+  - **Region 3:** the scrolling images.
+- [src/style.css](src/style.css): the layout. Each video is cropped to fill its 1080 × 640 row, which trims a little from the top and bottom of a 16:9 video.
+- [src/main.js](src/main.js):
+  - Scales the stage to fit any window, keeping the portrait shape.
+  - Restarts a video if the browser pauses it.
+  - Scrolls the images upward in a continuous loop.
+- [tools/build-images.js](tools/build-images.js) creates [images/images.js](images/images.js), the list of images to show. A web page can't read a folder's contents on its own, so this list is needed.
+
+**Using it**
+- **Opening it:** open `index.html` directly, no server needed.
+- **Adding or removing images:** run `node tools/build-images.js` afterwards so the list updates.
+- **Fullscreen:** click anywhere.
+- **Sound:** the videos start muted because browsers block autoplay with sound. Press `m` to turn sound on or off.
+- **Scroll speed:** the default is 60 pixels per second. Change it by adding `?speed=` to the address, e.g. `index.html?speed=100`.
+
+The videos stream from j4u2.com, so the screen needs an internet connection. If it will run unattended, it's safer to download the videos and point the page at local copies.
+
+*Time: 34s · Cost: $0.2635 (input 10, output 3.5k, cache write 20.3k, cache read 155.7k) · session $0.2635*
