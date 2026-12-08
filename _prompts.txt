@@ -88,3 +88,7 @@ divid screen into 3 equal horizonatal regions
 region 1: plays video 1 in a loop
 region 2: plays video 2 in a loop
 region 3: images from folder scrolling up vertically
+
+0.5
+
+adjust video sizing so they don't clip

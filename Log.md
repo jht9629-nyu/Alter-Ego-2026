@@ -148,3 +148,19 @@ I built the app as plain HTML and JS with no build step. The script passes a syn
 The videos stream from j4u2.com, so the screen needs an internet connection. If it will run unattended, it's safer to download the videos and point the page at local copies.
 
 *Time: 34s · Cost: $0.2635 (input 10, output 3.5k, cache write 20.3k, cache read 155.7k) · session $0.2635*
+
+---
+
+## User (12/7/2026, 8:18:24 PM)
+
+```
+adjust video sizing so they don't clip
+```
+
+## Assistant
+
+I changed the video sizing in [src/style.css:31](src/style.css#L31) from `cover` to `contain`, so each video now shrinks to fit its row whole instead of being cropped. I haven't checked it in a browser.
+
+A 16:9 video at full 1080px width is about 608px tall, and each row is 640px. So each video will show complete, with a thin black band about 16px high above and below it.
+
+*Time: 4s · Cost: $0.0281 (input 6, output 293, cache write 892, cache read 75.2k) · session $0.2915*
