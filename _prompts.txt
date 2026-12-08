@@ -1,0 +1,76 @@
+_prompt.txt
+
+0.1
+
+how to use command line to create a repo in jht9629-nyu github account
+
+## In terminal
+
+2026-12-02 16:31:14
+
+brew install gh
+gh auth login          # choose GitHub.com, then sign in as jht9629-nyu
+gh auth status         # confirm the active account is jht9629-nyu
+
+cd /Users/jht2/Documents/projects/_2026/Claude-Log-Template
+git init
+git add .
+git commit -m "Initial commit"
+gh repo create jht9629-nyu/Claude-Log-Template --public --source=. --remote=origin --push
+
+jht2@jht2-mbp-n2 Claude-Log-Template % which gh
+/opt/homebrew/bin/gh
+
+jht2@jht2-mbp-n2 Claude-Log-Template % gh auth login
+? Where do you use GitHub? GitHub.com
+? What is your preferred protocol for Git operations on this host? HTTPS
+? Authenticate Git with your GitHub credentials? Yes
+? How would you like to authenticate GitHub CLI? Login with a web browser
+
+! First copy your one-time code: 687F-4C87
+Press Enter to open https://github.com/login/device in your browser... 
+✓ Authentication complete.
+- gh config set -h github.com git_protocol https
+✓ Configured git protocol
+✓ Logged in as jht9629-nyu
+
+A new release of gh is available: 2.100.0 → 2.106.0
+To upgrade, run: brew upgrade gh
+https://github.com/cli/cli/releases/tag/v2.106.0
+
+jht2@jht2-mbp-n2 Claude-Log-Template % gh auth status
+github.com
+  ✓ Logged in to github.com account jht9629-nyu (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+0.2
+
+create a private repo in jht9629-nyu github account
+
+gh repo create jht9629-nyu/Claude-Log-Template-private --private --description "Private Claude log"
+
+git remote add private https://github.com/jht9629-nyu/Claude-Log-Template-private.git
+git push -u private main
+
+https://github.com/jht9629-nyu/Claude-Log-Template-private
+
+0.3
+
+duplicate https://github.com/jht9629-nyu/Claude-Log-Template
+rm -rf .git
+
+rm -r _claude _gitignore
+
+brew install gh
+
+gh auth login
+
+git init
+git add .
+git commit -m "Initial commit"
+gh repo create jht9629-nyu/Alter-Ego-2026 --public --source=. --remote=origin --push
+
+/Users/jht2/Documents/projects/repos/Alter-Ego-2026
