@@ -16,8 +16,33 @@ fit();
 // --- make sure videos keep playing (autoplay can be blocked or stall) ---
 for (const v of document.querySelectorAll('video')) {
   v.play().catch(() => {});
-  v.addEventListener('pause', () => v.play().catch(() => {}));
+  v.addEventListener('pause', () => {
+    if (!v.dataset.hold) v.play().catch(() => {});
+  });
 }
+
+// --- video 2: hold for HOLD_SECS at the HOLD_AT mark, every loop ---
+const HOLD_AT = 20; // seconds into the video
+const HOLD_SECS = 10;
+const video2 = document.getElementById('video2');
+let heldThisLoop = false;
+function watchVideo2() {
+  const t = video2.currentTime;
+  if (t < HOLD_AT) {
+    heldThisLoop = false; // new loop started
+  } else if (!heldThisLoop && !video2.dataset.hold) {
+    heldThisLoop = true;
+    video2.dataset.hold = '1';
+    video2.pause();
+    video2.currentTime = HOLD_AT; // freeze exactly on the mark
+    setTimeout(() => {
+      delete video2.dataset.hold;
+      video2.play().catch(() => {});
+    }, HOLD_SECS * 1000);
+  }
+  requestAnimationFrame(watchVideo2);
+}
+requestAnimationFrame(watchVideo2);
 
 // --- vertical image scroller ---
 // The image list is rendered twice; when the first copy has scrolled fully

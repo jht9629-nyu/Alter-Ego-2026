@@ -186,3 +186,32 @@ I added the QR code as an overlay in the lower-right corner, at 25% of the scree
 **Decision for you:** when I updated the image list, it also picked up `alter-ego-title.jpg`, a new image in the folder, so it now scrolls after the dated photos. If you meant it for something else, such as a header, I can add it to the exclude list.
 
 *Time: 14s · Cost: $0.0641 (input 8, output 1.3k, cache write 1.9k, cache read 115.3k) · session $0.3557*
+
+---
+
+## User (12/7/2026, 8:38:56 PM)
+
+```
+i have moved these image that should not scroll
+to new folder:
+images-other/alter-ego-qrcode.jpg
+images-other/alter-ego-title.jpg
+
+pause video 2 for 5 seconds at 19 second mark
+```
+
+## Assistant
+
+Both changes are in place. The script passes a syntax check, but I haven't watched it play in a browser.
+
+**Images moved**
+- The QR code now loads from `images-other/` ([index.html:22](index.html#L22)).
+- The scroll list now has just your 6 dated photos, so the title image is no longer scrolling.
+- Since the extra images are out of `images/`, I removed the exclude list from [tools/build-images.js](tools/build-images.js). Everything in `images/` scrolls again.
+
+**Video 2 pause**
+- [src/main.js](src/main.js) now freezes video 2 on the 19-second frame for 5 seconds, then lets it play on, on every loop.
+- Video 2 is 20.1 seconds long, so after the pause it plays about one more second and then starts over.
+- The pause length and position are set by `HOLD_AT` and `HOLD_SECS` near the top of the file, if you want to tweak them.
+
+*Time: 20s · Cost: $0.0940 (input 10, output 2.0k, cache write 2.7k, cache read 164.4k) · session $0.4497*

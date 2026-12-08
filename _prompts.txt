@@ -99,7 +99,11 @@ overlay the qrcode images/alter-ego-qrcode.jpg
 in lower right corner of screen 
 at %25 of screen width
 
+0.7
+
 i have moved these image that should not scroll
 to new folder:
 images-other/alter-ego-qrcode.jpg
 images-other/alter-ego-title.jpg
+
+pause video 2 for 5 seconds at 19 second mark
