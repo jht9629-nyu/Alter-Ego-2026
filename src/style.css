@@ -45,3 +45,13 @@ html, body {
   width: 100%;
   height: auto;
 }
+
+/* QR code overlay: lower-right corner, 25% of screen width */
+#qrcode {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 25%;
+  height: auto;
+  z-index: 10;
+}

@@ -164,3 +164,25 @@ I changed the video sizing in [src/style.css:31](src/style.css#L31) from `cover`
 A 16:9 video at full 1080px width is about 608px tall, and each row is 640px. So each video will show complete, with a thin black band about 16px high above and below it.
 
 *Time: 4s · Cost: $0.0281 (input 6, output 293, cache write 892, cache read 75.2k) · session $0.2915*
+
+---
+
+## User (12/7/2026, 8:33:57 PM)
+
+```
+overlay the qrcode images/alter-ego-qrcode.jpg
+in lower right corner of screen 
+at %25 of screen width
+```
+
+## Assistant
+
+I added the QR code as an overlay in the lower-right corner, at 25% of the screen width (270px on the 1080px screen), sitting on top of the scrolling images. I haven't checked it in a browser.
+
+- **Layout:** the image tag is in [index.html:22](index.html#L22) and its sizing is at the end of [src/style.css](src/style.css). It sits flush against the corner with no margin.
+- **Kept out of the scroll:** the QR code is in the same folder as the scrolling images, so I made [tools/build-images.js](tools/build-images.js) skip it. Any other image you want left out of the scroll can go in the same exclude list at the top of that file.
+- **Blurriness:** the QR image is only 278 × 284 pixels, close to its display size, so it should look sharp at full screen. If the screen is larger than 1080 × 1920 it will be enlarged and look a little soft. A higher-resolution copy would fix that.
+
+**Decision for you:** when I updated the image list, it also picked up `alter-ego-title.jpg`, a new image in the folder, so it now scrolls after the dated photos. If you meant it for something else, such as a header, I can add it to the exclude list.
+
+*Time: 14s · Cost: $0.0641 (input 8, output 1.3k, cache write 1.9k, cache read 115.3k) · session $0.3557*

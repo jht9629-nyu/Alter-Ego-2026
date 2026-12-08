@@ -5,5 +5,6 @@ window.IMAGES = [
   "2023-12-14.jpg",
   "2024-05-03.jpeg",
   "2024-12-11.jpeg",
-  "2026-12-12.jpg"
+  "2026-12-12.jpg",
+  "alter-ego-title.jpg"
 ];

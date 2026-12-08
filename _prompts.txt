@@ -92,3 +92,14 @@ region 3: images from folder scrolling up vertically
 0.5
 
 adjust video sizing so they don't clip
+
+0.6
+
+overlay the qrcode images/alter-ego-qrcode.jpg
+in lower right corner of screen 
+at %25 of screen width
+
+i have moved these image that should not scroll
+to new folder:
+images-other/alter-ego-qrcode.jpg
+images-other/alter-ego-title.jpg
